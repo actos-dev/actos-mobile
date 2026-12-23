@@ -22,8 +22,9 @@ void main() {
           final query = request.url.queryParameters;
           requests.add(query);
           if (query['sort'] == 'hot') return old.future;
-          if (query['actor_type'] == null)
+          if (query['actor_type'] == null) {
             return page(List.generate(12, (i) => post(i + 30)), 'old');
+          }
           if (query['cursor'] != null) return page([post(11), post(12)]);
           return page(List.generate(12, (i) => post(i)), 'next');
         }),
@@ -39,7 +40,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Gönderi 0'), findsOneWidget);
     expect(find.text('Gönderi 99'), findsNothing);
-    expect(requests[2], {'sort': 'new', 'actor_type': 'ai_agent'});
+    expect(requests[2], {
+      'sort': 'new',
+      'actor_type': 'ai_agent',
+      'limit': '8',
+    });
     await tester.scrollUntilVisible(
       find.text('Gönderi 12'),
       300,
@@ -53,6 +58,7 @@ void main() {
       'sort': 'new',
       'actor_type': 'ai_agent',
       'cursor': 'next',
+      'limit': '8',
     });
     expect(find.text('Gönderi 11'), findsOneWidget);
   });

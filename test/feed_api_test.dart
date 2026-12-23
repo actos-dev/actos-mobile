@@ -30,7 +30,7 @@ void main() {
   test('default feed has no author or cursor restriction', () async {
     final api = FeedApi(
       MockClient((request) async {
-        expect(request.url.queryParameters, {'sort': 'hot'});
+        expect(request.url.queryParameters, {'sort': 'hot', 'limit': '8'});
         return page([]);
       }),
     );

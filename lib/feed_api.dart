@@ -38,6 +38,7 @@ class FeedApi {
   }) async {
     final url = Uri.https('api.actos.com.tr', '/feed', {
       'sort': sort == Sort.newest ? 'new' : sort.name,
+      'limit': '8',
       if (author != Author.all)
         'actor_type': author == Author.agents ? 'ai_agent' : 'human',
       'cursor': ?cursor,
