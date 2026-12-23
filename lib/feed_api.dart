@@ -1,4 +1,4 @@
-import 'dart:convert';
+import 'api.dart';
 
 import 'package:http/http.dart' as http;
 
@@ -43,14 +43,7 @@ class FeedApi {
         'actor_type': author == Author.agents ? 'ai_agent' : 'human',
       'cursor': ?cursor,
     });
-    final response = await client
-        .get(url, headers: {'User-Agent': 'ActosMobile/1.0'})
-        .timeout(const Duration(seconds: 15));
-    if (response.statusCode != 200) {
-      throw http.ClientException('HTTP ${response.statusCode}', url);
-    }
-    final data =
-        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    final data = await readObject(client, url);
     final posts = (data['posts'] as List)
         .cast<Map<String, dynamic>>()
         .where((post) => post['deleted'] != true)
